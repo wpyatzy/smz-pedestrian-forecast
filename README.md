@@ -12,6 +12,7 @@
 | [`camera_check.py`](camera_check.py) | Детекция и сопровождение в видео ETH, сопоставление с разметкой и парное сравнение прогнозов. |
 | [`run_offline.py`](run_offline.py) | Проверка пяти исходных файлов по SHA-256, установка библиотек из локальных пакетов и запуск всех этапов по порядку. |
 | [`run.cmd`](run.cmd), [`run.sh`](run.sh) | Запуск из автономного архива на Windows и на macOS или Linux соответственно. |
+| [`eth.txt`](eth.txt), [`hotel.txt`](hotel.txt), [`zara1.txt`](zara1.txt) | Исходные текстовые координаты траекторий для основных опытов и внешней проверки. |
 | [`requirements.txt`](requirements.txt) | Зафиксированные версии NumPy, SciPy и scikit-learn для ручного запуска. |
 | [`requirements-offline.txt`](requirements-offline.txt) | Полный список версий для автономного запуска, включая OpenCV и транзитивные зависимости. |
 
@@ -29,11 +30,9 @@
 
 ## Ручной запуск из клона GitHub
 
-Понадобятся Python 3.12 и исходные данные. Выполняйте команды из корня репозитория.
+Понадобится Python 3.12. Файлы `eth.txt`, `hotel.txt` и `zara1.txt` уже находятся в корне репозитория. Выполняйте команды из этой папки.
 
-1. Сохраните разметку [ETH](https://raw.githubusercontent.com/crowdbotp/OpenTraj/master/datasets/ETH/seq_eth/obsmat.txt), [Hotel](https://raw.githubusercontent.com/crowdbotp/OpenTraj/master/datasets/ETH/seq_hotel/obsmat.txt) и [Zara1](https://raw.githubusercontent.com/abduallahmohamed/Social-STGCNN/333d3a57b4d2705e129b21aefefa09c79b2b9ae1/datasets/zara1/test/crowds_zara01.txt) как `eth.txt`, `hotel.txt` и `zara1.txt`.
-2. Для видеопроверки распакуйте [архив BIWI Walking Pedestrians](https://data.vision.ee.ethz.ch/cvl/aem/ewap_dataset_full.tgz). Команда ожидает файлы `seq_eth.avi`, `H.txt` и `obsmat.txt` в `ewap_dataset/seq_eth/`.
-3. Установите зависимости и запустите нужные этапы.
+Для отдельной видеопроверки распакуйте [архив BIWI Walking Pedestrians](https://data.vision.ee.ethz.ch/cvl/aem/ewap_dataset_full.tgz). Команда ожидает файлы `seq_eth.avi`, `H.txt` и `obsmat.txt` в `ewap_dataset/seq_eth/`.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -66,3 +65,9 @@ python camera_check.py --video ewap_dataset/seq_eth/seq_eth.avi --calibration ew
 На Zara1 берётся по одному допустимому фрагменту на пешехода. Окна 0,4 и 0,8 с сравниваются при возрасте последней точки 2 с и цели 0,5 с после выдачи прогноза. 95%-й интервал строится по 10 000 бутстрэп-выборкам пешеходов. Для повторного обучения на ETH и Hotel используются начальные значения 2303–2307 при одинаковых разбиениях, масках и лимите обучения.
 
 В видеопроверке координаты берутся из детекций, проецируются на плоскость через `H.txt` и сопоставляются с эталонной разметкой. Последние пять отметок скрываются искусственно. Сравнение двух окон проведено на 55 парных фрагментах из 318 допустимых по разметке. Покрытие 17,3 % учитывается при интерпретации.
+
+
+## Источники разметки
+
+- `eth.txt` и `hotel.txt` — траектории набора BIWI Walking Pedestrians (EWAP). Источник разметки — работа Стефано Пеллегрини, Андреаса Эсса, Конрада Шиндлера и Люка Ван Гола *You'll Never Walk Alone: Modeling Social Behavior for Multi-target Tracking*, ICCV 2009. [ETH в OpenTraj](https://github.com/crowdbotp/OpenTraj/blob/master/datasets/ETH/seq_eth/obsmat.txt) · [Hotel в OpenTraj](https://github.com/crowdbotp/OpenTraj/blob/master/datasets/ETH/seq_hotel/obsmat.txt).
+- `zara1.txt` — траектории UCY Zara1 из набора к работе Алона Лернера, Йоргоса Хрисанту и Даниэля Лищинского *Crowds by Example*, 2007. Использована текстовая версия из [Social-STGCNN](https://github.com/abduallahmohamed/Social-STGCNN/blob/333d3a57b4d2705e129b21aefefa09c79b2b9ae1/datasets/zara1/test/crowds_zara01.txt).
