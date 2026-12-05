@@ -32,7 +32,7 @@
 
 Понадобится Python 3.12. Файлы `eth.txt`, `hotel.txt` и `zara1.txt` уже находятся в корне репозитория. Выполняйте команды из этой папки.
 
-Для отдельной видеопроверки распакуйте [архив BIWI Walking Pedestrians](https://data.vision.ee.ethz.ch/cvl/aem/ewap_dataset_full.tgz). Команда ожидает файлы `seq_eth.avi`, `H.txt` и `obsmat.txt` в `ewap_dataset/seq_eth/`.
+Для видеопроверки разметка [`obsmat.txt`](ewap_dataset/seq_eth/obsmat.txt) и калибровка [`H.txt`](ewap_dataset/seq_eth/H.txt) уже находятся в `ewap_dataset/seq_eth/`. Из [официального архива BIWI Walking Pedestrians](https://data.vision.ee.ethz.ch/cvl/aem/ewap_dataset_full.tgz) извлеките `seq_eth.avi` и положите его в ту же папку. Автономный архив к работе уже содержит видео по этому пути.
 
 ```sh
 python -m pip install -r requirements.txt
